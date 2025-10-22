@@ -1,0 +1,178 @@
+:root{
+  --bg: #fffcfc;
+  --muted: #888878;
+  --primary: #ff6b35; /* aksen oranye-merah */
+  --text: #111827;
+  --container: 1100px;
+  --gap: 1.25rem;
+  --radius: 12px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+*{box-sizing:inherit}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.5;
+}
+
+/* Container helper */
+.container{
+  width: min(92%, var(--container));
+  margin: 0 auto;
+}
+
+/* Header */
+.site-header{
+  border-bottom: 1px solid #eee;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.header-grid{
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+.logo{
+  font-weight:700;
+  text-decoration:none;
+  color:var(--text);
+  font-size:1.05rem;
+}
+.main-nav a{
+  margin-left:1rem;
+  text-decoration:none;
+  color:var(--muted);
+  font-weight:600;
+}
+.main-nav a[aria-current="page"], .main-nav a:hover{
+  color:var(--primary);
+}
+
+/* Footer */
+.site-footer{
+  border-top:1px solid #eee;
+  margin-top: 3rem;
+  padding: 2rem 0;
+}
+.footer-grid{
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+
+/* Hero */
+.hero{
+  padding: 2rem 0;
+}
+.hero-grid{
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 1fr 380px;
+  align-items: center;
+}
+.hero-text .eyebrow{color:var(--muted); margin:0 0 .5rem 0}
+.hero-text h1{margin:0 0 .5rem 0; font-size:2rem}
+.lead{color:var(--muted); margin-bottom:1rem}
+.btn{
+  display:inline-block;
+  padding:.6rem 1rem;
+  border-radius:8px;
+  background:var(--primary);
+  color:#fff;
+  text-decoration:none;
+  font-weight:600;
+  margin-right:.5rem;
+}
+.btn.ghost{
+  background:transparent;
+  border:1px solid #eee;
+  color:var(--text);
+}
+
+/* Projects */
+.section-head{margin:2rem 0}
+.projects-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+  margin-bottom:2rem;
+}
+.card{
+  background:#fff;
+  border-radius: var(--radius);
+  box-shadow: 0 6px 18px rgba(16,24,40,0.04);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+.card img{width:100%; height:180px; object-fit:cover}
+.card-body{padding:1rem}
+
+/* Blog snippets */
+.blog-grid{
+  display:grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap:1rem;
+}
+.blog-card{padding:.5rem 0}
+
+/* Works grid */
+.works-grid{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:1.25rem;
+  margin:1.25rem 0 4rem 0;
+}
+.work-item{background:#fff;border-radius:12px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.work-item img{width:100%;height:160px;object-fit:cover}
+.work-info{padding:1rem}
+
+/* Blog list */
+.blog-list{display:grid;grid-template-columns:1fr;gap:1.25rem;margin-bottom:4rem}
+.post-card{display:grid;grid-template-columns:220px 1fr;gap:1rem;background:#fff;border-radius:12px;overflow:hidden;padding:0}
+.post-card img{width:100%;height:100%;object-fit:cover}
+.post-body{padding:1rem}
+
+/* Article layout using Grid */
+.article-grid{
+  display:grid;
+  grid-template-columns: 1fr 320px;
+  gap:2rem;
+  align-items:start;
+  margin:2rem 0 4rem 0;
+}
+.article-header img{width:100%;border-radius:8px; margin-top:1rem}
+.article-content{background:#fff;padding:1rem;border-radius:12px;box-shadow:0 6px 18px rgba(16,24,40,0.04)}
+.article-sidebar .card{padding:1rem;margin-bottom:1rem;background:#fff;border-radius:12px}
+
+/* Utilities */
+.muted{color:var(--muted)}
+.small-link{color:var(--primary);text-decoration:none;font-weight:600}
+
+/* Responsive */
+@media (max-width: 900px){
+  .hero-grid{grid-template-columns:1fr}
+  .projects-grid{grid-template-columns: repeat(2, 1fr)}
+  .works-grid{grid-template-columns: repeat(2, 1fr)}
+  .blog-grid{grid-template-columns:1fr}
+  .post-card{grid-template-columns:1fr}
+  .article-grid{grid-template-columns:1fr}
+  .header-grid{grid-template-columns:1fr auto}
+}
+
+@media (max-width: 520px){
+  :root{font-size:15px}
+  .projects-grid{grid-template-columns:1fr}
+  .works-grid{grid-template-columns:1fr}
+  .hero-text h1{font-size:1.6rem}
+  .logo{font-size:1rem}
+  .main-nav a{margin-left:.5rem;font-size:.95rem}
+}
